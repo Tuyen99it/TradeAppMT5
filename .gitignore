@@ -1,0 +1,7 @@
+*.ex5
+*.log
+*.tmp
+Tester/
+Logs/
+Profiles/
+.vscode/

@@ -1,0 +1,355 @@
+class TradeCommandSeed{
+   public:
+      string TradeCommads(){
+         return "{
+  "tradeCommands": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "type": 0,
+      "side": 0,
+      "symbolName": "XAUUSD",
+      "takeProfit": 3400,
+      "risk": 1.0,
+      "stopLoss": 3350,
+      "deviation": 20,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 0,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "type": 0,
+      "side": 1,
+      "symbolName": "EURUSD",
+      "takeProfit": 1.1200,
+      "risk": 2,
+      "stopLoss": 1.1350,
+      "deviation": 10,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 1,
+      "breakEvent": {
+        "trickpoint": 300,
+        "lockprofitpoint": 50
+      },
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "type": 0,
+      "side": 2,
+      "symbolName": "GBPUSD",
+      "takeProfit": 1.3200,
+      "risk": 1.5,
+      "stopLoss": 1.2800,
+      "deviation": 10,
+      "stopPrice": 1.2900,
+      "limitPrice": 0,
+      "trail": 2,
+      "breakEvent": null,
+      "fixed": {
+        "distancepoint": 250
+      },
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "type": 0,
+      "side": 3,
+      "symbolName": "USDJPY",
+      "takeProfit": 151,
+      "risk": 1,
+      "stopLoss": 145,
+      "deviation": 10,
+      "stopPrice": 150,
+      "limitPrice": 0,
+      "trail": 3,
+      "breakEvent": null,
+      "fixed": null,
+      "step": {
+        "startpoint": 200,
+        "steppoint": 50
+      },
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "55555555-5555-5555-5555-555555555555",
+      "type": 0,
+      "side": 4,
+      "symbolName": "AUDUSD",
+      "takeProfit": 0.6800,
+      "risk": 2,
+      "stopLoss": 0.6500,
+      "deviation": 10,
+      "stopPrice": 0.6600,
+      "limitPrice": 0,
+      "trail": 4,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": {
+        "timeFrame": 15,
+        "atrperiod": 14,
+        "multiplier": 2.0
+      },
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "66666666-6666-6666-6666-666666666666",
+      "type": 0,
+      "side": 5,
+      "symbolName": "USDCAD",
+      "takeProfit": 1.4200,
+      "risk": 1,
+      "stopLoss": 1.3900,
+      "deviation": 10,
+      "stopPrice": 1.4000,
+      "limitPrice": 0,
+      "trail": 5,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": {
+        "timeframe": 60,
+        "leftbars": 5,
+        "rightbars": 5,
+        "maxlookbackbars": 30,
+        "offsetpoints": 50
+      },
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "77777777-7777-7777-7777-777777777777",
+      "type": 0,
+      "side": 6,
+      "symbolName": "BTCUSD",
+      "takeProfit": 130000,
+      "risk": 2,
+      "stopLoss": 115000,
+      "deviation": 50,
+      "stopPrice": 120000,
+      "limitPrice": 119800,
+      "trail": 6,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": {
+        "period": 50,
+        "timeFrame": 60,
+        "method": 1,
+        "price": 0,
+        "offsetPoint": 100
+      },
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "88888888-8888-8888-8888-888888888888",
+      "type": 0,
+      "side": 7,
+      "symbolName": "ETHUSD",
+      "takeProfit": 4500,
+      "risk": 1.5,
+      "stopLoss": 3900,
+      "deviation": 30,
+      "stopPrice": 4100,
+      "limitPrice": 4090,
+      "trail": 7,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [
+        {
+          "price": 4200,
+          "percentage": 25
+        },
+        {
+          "price": 4300,
+          "percentage": 25
+        },
+        {
+          "price": 4400,
+          "percentage": 25
+        },
+        {
+          "price": 4500,
+          "percentage": 25
+        }
+      ],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "99999999-9999-9999-9999-999999999999",
+      "type": 0,
+      "side": 0,
+      "symbolName": "NAS100",
+      "takeProfit": 24000,
+      "risk": 1,
+      "stopLoss": 23000,
+      "deviation": 30,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 8,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": {
+        "step": 0.02,
+        "maximum": 0.2,
+        "timeFrame": 15,
+        "offsetPoint": 20
+      },
+      "closeVolume": 0
+    },
+
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "type": 1,
+      "side": 0,
+      "symbolName": "XAUUSD",
+      "takeProfit": 3420,
+      "risk": 1,
+      "stopLoss": 3365,
+      "deviation": 10,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 2,
+      "breakEvent": null,
+      "fixed": {
+        "distancepoint": 150
+      },
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "type": 2,
+      "side": 0,
+      "symbolName": "XAUUSD",
+      "takeProfit": 0,
+      "risk": 0,
+      "stopLoss": 0,
+      "deviation": 10,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 0,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    },
+
+    {
+      "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+      "type": 3,
+      "side": 1,
+      "symbolName": "EURUSD",
+      "takeProfit": 0,
+      "risk": 0,
+      "stopLoss": 0,
+      "deviation": 10,
+      "stopPrice": 0,
+      "limitPrice": 0,
+      "trail": 0,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0.30
+    },
+
+    {
+      "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+      "type": 4,
+      "side": 2,
+      "symbolName": "GBPUSD",
+      "takeProfit": 0,
+      "risk": 0,
+      "stopLoss": 0,
+      "deviation": 10,
+      "stopPrice": 1.2500,
+      "limitPrice": 0,
+      "trail": 0,
+      "breakEvent": null,
+      "fixed": null,
+      "step": null,
+      "atr": null,
+      "swing": null,
+      "ma": null,
+      "takeProfits": [],
+      "parabolicSar": null,
+      "closeVolume": 0
+    }
+  ]
+}"
+      }
+};
