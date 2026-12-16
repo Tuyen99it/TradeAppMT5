@@ -18,7 +18,7 @@ void OnTradeTransaction(m_tradeTrasaction,m_tradeRequest,m_tradeResult)
   {
         Print("Transaction",TradeTrasactionString(m_tradeTrasaction));
         Print("Request",TradeRequestString(m_tradeRequest));
-        Print("Result",TradeResultString(m_tradeResult));e
+        Print("Result",TradeResultString(m_tradeResult));
         
   }
 //+------------------------------------------------------------------+

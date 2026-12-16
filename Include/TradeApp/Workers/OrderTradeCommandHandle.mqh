@@ -1,15 +1,18 @@
 #include  <TradeApp\Infrastructure\Storages\OrderTradeCommandStorage.mqh>
 #include  <TradeApp\Infrastructure\Storages\OpenTradeCommandStorage.mqh>
+#include <TradeApp\Infrastructure\Queries\TradeCommandStatusQueue.mqh>
 #include  <TradeApp\Application\Interfaces\IWorker.mqh>
 #include <TradeApp\Infrastructure\Logging\Logger.mqh>
 class OrderTradeCommandHandle:public IWorker{
    private:
       OrderTradeCommandStorage* m_orderTradeCommand;
       OpenTradeCommandStorage* m_openTradeCommand;
+      TradeCommandStatusQueue* m_tradeCmdStatusQueue;
    public: 
-      OrderTradeCommandHandle(OrderTradeCommandStorage& orderTradeCommand, OpenTradeCommandStorage& openTradeCommand){
+      OrderTradeCommandHandle(OrderTradeCommandStorage& orderTradeCommand, OpenTradeCommandStorage& openTradeCommand, TradeCommandStatusQueue& tradeCmdStatusQueue){
          m_orderTradeCommand =&orderTradeCommand;
          m_openTradeCommand = &openTradeCommand;
+         m_tradeCmdStatusQueue=&tradeCmdStatusQueue;
       }
       ~OrderTradeCommandHandle(){
          delete m_orderTradeCommand;
@@ -38,13 +41,14 @@ class OrderTradeCommandHandle:public IWorker{
                return;
             }
             // check in order
-            if(!OrderSelect(tradeCommand.OrderTicket)){
+            if(OrderSelect(tradeCommand.OrderTicket)){
+               continue;  
+            }
+            Logger::Error("OrderTradeCommandHandle","Can not select order by orderId. Error code "+IntegerToString(GetLastError()));
+            // Update tradecommand status
             
-               Logger::Error("OrderTradeCommandHandle","Can not select order by orderId. Error code "+IntegerToString(GetLastError()));
-               if(!m_orderTradeCommand.Delete(tradeCommand)){
-                  Logger::Error("OrderTradeCommandHandle","Can not delete trade command");
-                  return;
-               }
+            if(!m_orderTradeCommand.Delete(tradeCommand)){
+               Logger::Error("OrderTradeCommandHandle","Can not delete trade command");
                return;
             }
             if(tradeCommand.PositionTicket==0){
@@ -61,6 +65,8 @@ class OrderTradeCommandHandle:public IWorker{
                Logger::Error("OrderTradeCommand Handle","Can not add new trade command to open trade command storage");
                return;
             }
+            // update trade command status
+            
            
          }
          Logger::Info("OrderTradeCommandHandle","Passed to Order Trade Command Handle");
